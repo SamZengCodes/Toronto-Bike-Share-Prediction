@@ -86,3 +86,37 @@ sudden drops in demand (likely rain) are overpredicted.
 - Snow on the ground isn't captured: ridership stayed low for days after the
   record January 25–26, 2026 storm.
 - Citywide only; station-level forecasting is future work.
+
+## Robustness
+
+- **Uncertainty:** the MAE reduction versus the best baseline is 111.8 trips/hour,
+  with a 95% interval of 83–141 (block bootstrap over weeks, 5,000 resamples,
+  so that correlated hours are kept together). Relative reduction: about 41%
+  (31–52%).
+- **Stability across the test year:** the model beats the baseline in 8 of 9
+  months. Gains are largest in spring (55–59%), when demand rises quickly and
+  last week's values lag behind, and smaller in summer (22–39%). February is
+  the exception (5.6% worse), possibly because snow from the record late-January
+  storm suppressed ridership in a way the features don't capture.
+
+## What this shows
+
+1. For one-hour-ahead citywide demand, combining lags, calendar and weather
+   features beats every simple seasonal rule tested, by about 41% on a
+   held-out year, and the uncertainty interval excludes zero.
+2. The gain isn't driven by a few periods: it holds in 8 of 9 months, under
+   very different conditions (a record snowstorm, a spring ramp-up, peak summer).
+3. The model adds the most value when demand changes quickly, which is when
+   naive rules are weakest.
+
+## What this does not show
+
+- **Real-world forecast accuracy.** The model uses observed weather and the true
+  previous hour; a deployed system would rely on weather forecasts, so these
+  results are an upper bound.
+- **That linear regression is the best model.** It was compared only against
+  baselines, not against other models.
+- **Station-level accuracy.** Results are for the citywide total.
+- **Causal effects.** Coefficients describe associations (e.g. humidity largely
+  reflects time of day and season), not what would happen if conditions changed.
+- **Performance beyond the 2023–2026 period** or in other cities.
