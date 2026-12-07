@@ -1,0 +1,5 @@
+model,MAE,RMSE,MAE_pct_of_mean
+Baseline lag_1,303.6,481.2,29.3
+Baseline lag_24,301.9,545.8,29.2
+Baseline lag_168,272.2,507.6,26.3
+Linear regression,160.4,258.5,15.5

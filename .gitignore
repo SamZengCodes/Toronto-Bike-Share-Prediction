@@ -1,0 +1,16 @@
+#Python environment
+.venv/
+__.pycache__/
+*pyc
+
+#Data
+data/
+*.db
+*.sqlite
+*.parquet
+*.csv
+*.zip
+
+#Editor / OS clutter
+.vscode/
+.DS_Store
